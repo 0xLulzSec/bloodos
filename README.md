@@ -1,10 +1,69 @@
+<div align="center">
+
+<img src="docs/assets/logo.png" alt="BloodOS logo" width="180">
+
 # BloodOS
 
-OS baru dengan kernel ditulis pakai **Blood Lang**.
+### Operating system kernel written in Blood Lang
 
-Lisensi: **GPL-3.0** (lihat `LICENSE`).
+Boot animation tetesan darah · GUI merah darah · terminal asli · Files · animasi interaktif
 
-Status per 2027-01-01, semua terbukti di QEMU:
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-c41e24.svg)](LICENSE)
+[![Blood Lang](https://img.shields.io/badge/Blood%20Lang-0.0.30-c41e24.svg)](#build--run)
+[![Arch](https://img.shields.io/badge/arch-x86__64-111111.svg)](#)
+[![UEFI](https://img.shields.io/badge/boot-UEFI%20%2B%20BIOS-111111.svg)](#)
+
+<img src="docs/assets/desktop.jpg" alt="BloodOS desktop" width="100%">
+
+</div>
+
+## Tentang
+
+BloodOS adalah OS x86_64 baru dengan kernel hampir seluruhnya ditulis
+pakai **Blood Lang**: scheduler, paging, filesystem, network, syscall,
+GUI, sampai shell. Userland ring 3, program Blood, threads, SMP, dan
+native UEFI tanpa GRUB sudah jalan dan terbukti di QEMU.
+
+Lisensi: **GPL-3.0** (lihat [`LICENSE`](LICENSE)).
+
+## Screenshot
+
+| Login | Desktop + animasi interaktif |
+|---|---|
+| <img src="docs/assets/login.jpg" alt="BloodOS login"> | <img src="docs/assets/desktop.jpg" alt="BloodOS desktop"> |
+
+## Mockup GUI lengkap
+
+Boot, login, desktop, launcher, terminal, files, code editor, drum
+machine, monitor, settings, web, music, calendar, notifications,
+shutdown, dan design tokens — full dither, logo tetes slash yang sama
+di semua tempat, tanpa tulisan URL.
+
+<div align="center">
+<img src="docs/assets/mockup.jpg" alt="BloodOS GUI mockup lengkap" width="100%">
+</div>
+
+## Fitur utama
+
+- **Kernel Blood Lang** — paging W^X, COW fork, scheduler preemptive,
+  SMP 4 CPU, IOAPIC, LAPIC timer, IPI, workqueue per-CPU.
+- **Userland ala Linux** — ELF64 ring 3, fork/execve/waitpid, signal,
+  pipe, dup, job control, threads/pthread/futex, Blood Tasks.
+- **Filesystem + device** — BloodFS persisten di virtio-blk, VFS,
+  `/proc`, `/dev`, stat/clock/uname.
+- **Network** — virtio-net, ARP/IPv4/ICMP/UDP, DHCP, DNS query,
+  multiple TCP + retransmit, HTTP server ring 3.
+- **GUI asli** — boot animation tetesan darah, login screen, desktop
+  pixel-perfect, terminal GUI bisa ketik perintah beneran, Files klik
+  folder/file jalankan program, sequencer beat interaktif, splash
+  darah klik wallpaper, mouse PS/2.
+- **Boot empat jalur** — QEMU direct, ISO GRUB BIOS, ISO GRUB UEFI,
+  native UEFI `BOOTX64.EFI` tanpa GRUB.
+- **Blood selalu update** — mengikuti rilis Blood Lang terbaru di
+  GitHub (0.0.30 saat README ini ditulis).
+
+## Status terbukti di QEMU
+
 
 - **Boot empat jalur**: QEMU `-kernel` (Multiboot1), ISO GRUB BIOS
   (Multiboot2), ISO GRUB UEFI/OVMF (Multiboot2 + GOP framebuffer), dan
@@ -196,7 +255,7 @@ Test kernel di host: `cd kernel && ~/.blood/bin/blood test .` (5 test).
   Task kernel tidak boleh alokasi heap bersamaan (runtime single-thread).
 - Shim bergantung detail ABI runtime Blood 0.0.30; upgrade Blood harus
   re-verifikasi (ukuran sel TLS, simbol trap, budget deadline).
-- Nama BloodOS masih nama kerja; belum ada repo publik.
+- Login screen masih visual, belum auth password sungguhan.
 
 ## Roadmap ala Linux
 
