@@ -102,6 +102,11 @@ Host kernel tests: `cd kernel && ~/.blood/toolchains/v0.0.30/blood test .` (5 te
 - BloodFS: contiguous files, max 32 entries, no permissions/timestamps/delete/journaling.
 - Drivers: virtio legacy + UHCI only; no AHCI/NVMe/xHCI/physical Ethernet yet.
 
+## Contributing
+
+**Open to contributors.** Issues, PRs, GUI apps, drivers, docs, and
+tests welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Roadmap
 
 1. Real hardware boot.
