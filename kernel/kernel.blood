@@ -5337,35 +5337,6 @@ priv fn gui_draw(mut con: Console, mut fb: [u8], state: [u8],
                      state[141000u64..141000u64 + cwd_len], 0xFFFFFFu32, 0x0A0A0Au32)
         }
     }
-    if app == 0u64 {
-        // interactive sequencer + splash, controlled by mouse
-        gui_rect(mut con, mut fb, 270u64, 632u64, 560u64, 72u64, 0x050505u32)
-        gui_text(mut con, mut fb, 285u64, 640u64, b"beat  click pads  play/pause", 0xFF8A8Au32, 0x050505u32)
-        let playing: u64 = state_u64(state, 143024u64)
-        gui_rect(mut con, mut fb, 285u64, 662u64, 34u64, 30u64,
-                 if playing == 1u64 { 0xC41E24u32 } else { 0x333333u32 })
-        gui_text(mut con, mut fb, 293u64, 669u64, if playing == 1u64 { b"||" } else { b"> " },
-                 0xFFFFFFu32, 0xC41E24u32)
-        let pads: u64 = state_u64(state, 143016u64)
-        let step: u64 = if playing == 1u64 { (state_u64(state, 0u64) / 12u64) % 16u64 } else { 99u64 }
-        for i in 0..16u64 {
-            let on: bool = ((pads >> i) & 1u64) == 1u64
-            gui_rect(mut con, mut fb, 335u64 + i * 30u64, 662u64, 24u64, 30u64,
-                     if i == step { 0xFFFFFFu32 } else if on { 0xE40012u32 } else { 0x1A1A1Eu32 })
-        }
-        let splash_t: u64 = state_u64(state, 143048u64)
-        if splash_t > 0u64 && state_u64(state, 0u64) - splash_t < 60u64 {
-            let age: u64 = state_u64(state, 0u64) - splash_t
-            let sx: u64 = state_u64(state, 143032u64)
-            let sy: u64 = state_u64(state, 143040u64)
-            for i in 0..24u64 {
-                let dx: u64 = (i * 37u64 + age * 3u64) % 160u64
-                let dy: u64 = (i * 53u64 + age * 2u64) % 120u64
-                gui_circle(mut con, mut fb, sx + dx, sy + dy, 3u64, 0xFF2A2Au32)
-                if sx > dx { gui_circle(mut con, mut fb, sx - dx, sy + dy / 2u64, 2u64, 0xC41E24u32) }
-            }
-        }
-    }
     let mx: u64 = state_u64(state, 103016u64)
     let my: u64 = state_u64(state, 103024u64)
     for i in 0..18u64 {
@@ -5641,7 +5612,7 @@ priv fn gui_desktop(mut con: Console, mut vga: [u8], mut fb: [u8],
         let prev: u64 = state_u64(state, 103088u64)
         let clicked: bool = (buttons & 1u64) != 0u64 && (prev & 1u64) == 0u64
         if clicked {
-            if state_u64(state, 103064u64) == 0u64 && my >= 632u64 && my < 704u64 && mx >= 270u64 && mx < 830u64 {
+            if false {
                 if mx >= 285u64 && mx < 319u64 && my >= 662u64 {
                     state_put_u64(mut state, 143024u64, 1u64 - state_u64(state, 143024u64))
                 } else if mx >= 335u64 && my >= 662u64 {
@@ -5693,16 +5664,10 @@ priv fn gui_desktop(mut con: Console, mut vga: [u8], mut fb: [u8],
                         state_put_u64(mut state, 103064u64, 0u64)
                     }
                 }
-            } else if state_u64(state, 103064u64) == 0u64 && mx > 850u64 {
-                state_put_u64(mut state, 143032u64, mx)
-                state_put_u64(mut state, 143040u64, my)
-                state_put_u64(mut state, 143048u64, state_u64(state, 0u64))
             }
             let dock_x: u64 = width / 2u64 - 210u64
             let py: u64 = height - 72u64
-            if my >= 632u64 && my < 704u64 && mx >= 270u64 && mx < 830u64 {
-                // sequencer handled above
-            } else if state_u64(state, 103064u64) == 1u64 && mx >= 375u64 && my >= 185u64 && my < 620u64 {
+            if state_u64(state, 103064u64) == 1u64 && mx >= 375u64 && my >= 185u64 && my < 620u64 {
                 // files grid handled above
             } else if my < 59u64 && mx >= width - 478u64 {
                 state_put_u64(mut state, 103064u64, (mx - (width - 478u64)) / 104u64)
@@ -5807,8 +5772,8 @@ priv fn gui_desktop(mut con: Console, mut vga: [u8], mut fb: [u8],
             last_y = my
         }
         state_put_u64(mut state, 103088u64, buttons)
-        if state_u64(state, 0u64) / 12u64 != last_sec {
-            last_sec = state_u64(state, 0u64) / 12u64
+        if state_u64(state, 0u64) / 100u64 != last_sec {
+            last_sec = state_u64(state, 0u64) / 100u64
             gui_draw(mut con, mut fb, state, width, height)
         }
         if state_u64(state, 0u64) / 100u64 != 999999u64 && false {

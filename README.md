@@ -6,7 +6,7 @@
 
 ### Operating system kernel written in Blood Lang
 
-Blood-droplet boot animation · blood-red GUI · real terminal · Files · interactive animation
+Blood-droplet boot animation · blood-red GUI · real terminal · Files
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-c41e24.svg)](LICENSE)
 [![Blood Lang](https://img.shields.io/badge/Blood%20Lang-0.0.30-c41e24.svg)](#build--run)
@@ -28,7 +28,7 @@ License: **GPL-3.0** (see [`LICENSE`](LICENSE)).
 
 ## Screenshot
 
-| Login | Desktop + interactive animation |
+| Login | Desktop |
 |---|---|
 | <img src="docs/assets/login.jpg" alt="BloodOS login"> | <img src="docs/assets/desktop.jpg" alt="BloodOS desktop"> |
 
@@ -38,6 +38,11 @@ Boot, login, desktop, launcher, terminal, files, code editor, drum
 machine, monitor, settings, web, music, calendar, notifications,
 shutdown, and design tokens — full dither, the same droplet-slash logo
 everywhere, no URL text.
+
+> Design concept only. Implemented today: boot animation, login,
+> desktop, terminal, and Files. Launcher, code editor, drum machine,
+> monitor, settings, web, music, calendar, notifications, and
+> shutdown screens are not implemented yet.
 
 <div align="center">
 <img src="docs/assets/mockup.jpg" alt="Complete BloodOS GUI mockup" width="100%">
@@ -55,7 +60,7 @@ everywhere, no URL text.
   multiple TCP connections + retransmit, ring-3 HTTP server.
 - **Real GUI** — blood-droplet boot animation, login screen,
   pixel-perfect desktop, GUI terminal running real commands, Files
-  click-to-open/run, interactive beat sequencer, blood splash on
+  click-to-open/run, blood splash on
   wallpaper click, PS/2 mouse.
 - **Four boot paths** — QEMU direct, GRUB ISO BIOS, GRUB ISO UEFI,
   native UEFI `BOOTX64.EFI` without GRUB.
@@ -69,7 +74,7 @@ everywhere, no URL text.
 - Linux-like userland: ELF64 ring 3, fork/execve/waitpid, signals, pipes, dup, job control, threads/pthread/futex, Blood Tasks (`par_map` result 338392).
 - BloodFS + VFS + `/proc` + `/dev`, stat/clock/uname, persistent disk.
 - Networking: virtio-net, ARP/IPv4/ICMP/UDP, DHCP, DNS queries, multiple TCP + retransmit, ring-3 HTTP server.
-- GUI: droplet boot animation, login, pixel-perfect desktop, real GUI terminal, Files click-to-open/run, interactive beat sequencer, PS/2 mouse.
+- GUI: droplet boot animation, login, pixel-perfect desktop, real GUI terminal, Files click-to-open/run, PS/2 mouse.
 - USB UHCI HID keyboard, brk/mmap, per-process address spaces.
 
 ## How it works
