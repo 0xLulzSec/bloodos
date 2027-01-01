@@ -13,7 +13,7 @@ Blood-droplet boot animation · blood-red GUI · real terminal · Files
 [![Arch](https://img.shields.io/badge/arch-x86__64-111111.svg)](#)
 [![UEFI](https://img.shields.io/badge/boot-UEFI%20%2B%20BIOS-111111.svg)](#)
 
-<img src="docs/assets/desktop.jpg" alt="BloodOS desktop" width="100%">
+<img src="docs/assets/clean-desktop.jpg" alt="BloodOS desktop" width="100%">
 
 </div>
 
@@ -30,7 +30,7 @@ License: **GPL-3.0** (see [`LICENSE`](LICENSE)).
 
 | Login | Desktop |
 |---|---|
-| <img src="docs/assets/login.jpg" alt="BloodOS login"> | <img src="docs/assets/desktop.jpg" alt="BloodOS desktop"> |
+| <img src="docs/assets/login.jpg" alt="BloodOS login"> | <img src="docs/assets/clean-desktop.jpg" alt="BloodOS desktop"> |
 
 ## GUI mockup
 
