@@ -32,17 +32,11 @@ License: **GPL-3.0** (see [`LICENSE`](LICENSE)).
 |---|---|
 | <img src="docs/assets/login.jpg" alt="BloodOS login"> | <img src="docs/assets/desktop.jpg" alt="BloodOS desktop"> |
 
-## Complete GUI mockup
+## GUI mockup
 
-Boot, login, desktop, launcher, terminal, files, code editor, drum
-machine, monitor, settings, web, music, calendar, notifications,
-shutdown, and design tokens — full dither, the same droplet-slash logo
+Login, desktop + terminal, and Files — matching the implemented
+pixel-perfect GUI: blood-red veins, same droplet-slash logo
 everywhere, no URL text.
-
-> Design concept only. Implemented today: boot animation, login,
-> desktop, terminal, and Files. Launcher, code editor, drum machine,
-> monitor, settings, web, music, calendar, notifications, and
-> shutdown screens are not implemented yet.
 
 <div align="center">
 <img src="docs/assets/mockup.jpg" alt="Complete BloodOS GUI mockup" width="100%">
