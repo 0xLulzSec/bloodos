@@ -34,9 +34,13 @@ License: **GPL-3.0** (see [`LICENSE`](LICENSE)).
 
 ## GUI mockup
 
-Login, desktop + terminal, and Files — matching the implemented
-pixel-perfect GUI: blood-red veins, same droplet-slash logo
-everywhere, no URL text.
+Boot, login, desktop + terminal, Files, system monitor, settings,
+app launcher, and shutdown — matching the implemented pixel-perfect
+GUI style: blood-red veins, same droplet-slash logo everywhere,
+no URL text.
+
+> Boot, login, desktop, terminal, and Files are implemented.
+> Monitor, settings, launcher, and shutdown are design targets.
 
 <div align="center">
 <img src="docs/assets/mockup.jpg" alt="Complete BloodOS GUI mockup" width="100%">
