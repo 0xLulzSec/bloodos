@@ -1054,10 +1054,11 @@ void shim_blit_wallpaper(unsigned long pitch, unsigned long width,
 extern unsigned char login_raw[];
 extern unsigned char desktop_raw[];
 extern unsigned char files_raw[];
+extern unsigned char clean_raw[];
 void shim_blit_screen(unsigned long id, unsigned long pitch, unsigned long width,
                       unsigned long height, unsigned long bpp, unsigned long swap) {
     unsigned char *fb = (unsigned char *)(*(unsigned long *)(shim_state + 592));
-    unsigned char *src = id == 0 ? login_raw : id == 1 ? desktop_raw : files_raw;
+    unsigned char *src = id == 0 ? login_raw : id == 1 ? desktop_raw : id == 3 ? clean_raw : files_raw;
     if (!fb) return;
     unsigned long bytes = bpp / 8;
     for (unsigned long y = 0; y < height; y++) {

@@ -5291,7 +5291,7 @@ priv fn gui_hist_add(mut state: [u8], text: [u8]) {
 priv fn gui_draw(mut con: Console, mut fb: [u8], state: [u8],
                  width: u64, height: u64) needs { Hw, std.Unsafe } {
     let app: u64 = state_u64(state, 103064u64)
-    Hw.blit_screen(if app == 1u64 { 2u64 } else { 1u64 }, con.pitch, width, height, con.bpp,
+    Hw.blit_screen(if app == 1u64 { 2u64 } else if app == 99u64 { 3u64 } else { 1u64 }, con.pitch, width, height, con.bpp,
                    if con.swap_rb { 1u64 } else { 0u64 })
     if app == 0u64 {
         let count: u64 = state_u64(state, 139992u64)
@@ -5511,6 +5511,7 @@ priv fn gui_desktop(mut con: Console, mut vga: [u8], mut fb: [u8],
         state_put_u64(mut state, 103024u64, height / 2u64)
     }
     gui_mouse_init(mut state)
+    state_put_u64(mut state, 103064u64, 99u64)
     state_put_u64(mut state, 103136u64, 1u64)
     if state_u64(state, 139992u64) == 0u64 {
         gui_hist_add(mut state, b"BloodOS 0.1.0 (Blood Lang kernel)")
