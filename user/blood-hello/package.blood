@@ -1,0 +1,12 @@
+Package {
+    name: "blood-hello"
+    version: "0.0.1"
+    src: "."
+    entry: "hello.main"
+    caps: [.Scheduler]
+    test_caps: [.Scheduler]
+    ffi: Ffi {
+        symbols: ["blood_hello_main", "user_write"]
+        common: Link { c_sources: ["host_stub.c"] }
+    }
+}

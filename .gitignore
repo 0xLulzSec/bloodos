@@ -1,0 +1,7 @@
+build/
+*.iso
+*.img
+*.elf
+*.o
+*.a
+__pycache__/

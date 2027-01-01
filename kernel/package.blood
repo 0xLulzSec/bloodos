@@ -1,0 +1,24 @@
+/// BloodOS kernel package: pure Blood, no host capabilities, no std OS services.
+/// The boot stub hands the kernel a raw VGA text buffer and a shared IRQ
+/// state buffer as `mut [u8]`; hardware access goes through the Hw/Serial
+/// extern services implemented by the freestanding shim (boot/shim.c).
+Package {
+    name: "blood-os-kernel"
+    version: "0.0.1"
+    src: "."
+    entry: "kernel.kernel_main"
+    caps: []
+    test_caps: []
+    ffi: Ffi {
+        symbols: [
+            "blood_kernel_main", "blood_shell", "blood_irq_handler",
+            "blood_schedule", "blood_task_main", "blood_syscall",
+            "shim_serial_putc", "shim_inb", "shim_outb", "shim_pause", "shim_cli", "shim_sti",
+            "shim_heap_total", "shim_heap_free", "shim_paging_activate",
+            "shim_inl", "shim_outl", "shim_inw", "shim_outw", "shim_task_sleep", "shim_task_yield",
+            "shim_spawn_task", "shim_spawn_user", "shim_set_kernel_stack", "shim_redirect_putc", "shim_set_fs_base", "shim_smp_init", "shim_smp_ipi",
+            "shim_work_submit", "shim_work_clear", "shim_work_done", "shim_work_result", "shim_work_cpu", "shim_cr2", "shim_cpu_id", "shim_current_slot", "shim_lapic_eoi", "shim_ioapic_init", "shim_blit_wallpaper", "shim_blit_screen",
+        ]
+        common: Link { c_sources: ["host_stub.c"] }
+    }
+}

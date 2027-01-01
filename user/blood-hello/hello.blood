@@ -1,0 +1,66 @@
+namespace hello
+
+priv fn square(x: u64) -> u64 {
+    x * x
+}
+
+priv fn tasks_total() -> u64 needs { std.tasks.Tasks } {
+    let items: Vec<u64> = Vec.with_capacity<u64>(100u64)
+    for i in 1..101u64 {
+        items.push(i)
+    }
+    let squares: Vec<u64> = std.tasks.par_map(items.view_of(), square)
+    let total: u64 = 0
+    for i in 0..squares.len() {
+        total += squares[i]
+    }
+    total + 42u64
+}
+
+extern service Io {
+    fn write(buf: [u8]) -> u64 = "user_write"
+}
+
+@export("blood_hello_main")
+pub fn main() -> u64 {
+    provide { Io } {
+        let values: Vec<u64> = Vec.with_capacity<u64>(4u64)
+        for i in 1..101u64 {
+            values.push(i)
+        }
+        let sum: u64 = 0
+        for i in 0..values.len() {
+            sum += values[i]
+        }
+        let who: str = "Blood userland"
+        let greeting: str = "halo dari ${who}"
+        let _ = Io.write(b"blood-hello: ")
+        let _ = Io.write(std.bytes.of_str(greeting).view_of())
+        let _ = Io.write(b" sum 1..100 = ")
+        let digits: Vec<u8> = Vec.with_capacity<u8>(8u64)
+        let n: u64 = sum
+        if n == 0u64 {
+            digits.push('0')
+        }
+        while n > 0u64 {
+            digits.push((48u64 + (n % 10u64)).to_u8())
+            n /= 10u64
+        }
+        let reversed: Vec<u8> = Vec.with_capacity<u8>(8u64)
+        let i: u64 = digits.len()
+        while i > 0u64 {
+            i -= 1u64
+            reversed.push(digits[i])
+        }
+        let _ = Io.write(reversed.view_of())
+        let _ = Io.write(b"\n")
+        let tasks: u64 = provide { std.tasks.PoolTasks } { tasks_total() }
+        if tasks == 338392u64 {
+            let _ = Io.write(b"blood-tasks: PoolTasks par_map = 338392 OK\n")
+            5050u64
+        } else {
+            let _ = Io.write(b"blood-tasks: FAIL\n")
+            0u64
+        }
+    }
+}
